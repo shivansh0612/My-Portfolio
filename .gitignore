@@ -1,0 +1,16 @@
+bin/
+obj/
+node_modules/
+dist/
+.angular/
+*.db
+*.db-shm
+*.db-wal
+~$*
+deploy/
+App_Data/
+
+# Personal files and local settings
+/Shivansh Tiwari Resume*
+.claude/settings.local.json
+.wrangler/

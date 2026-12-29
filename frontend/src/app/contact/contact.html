@@ -1,0 +1,58 @@
+<div class="intro">
+  <h2>Contact</h2>
+  <p>Have a role or a project in mind? Send a message and I will reply by email.</p>
+  <dl>
+    <dt>Email</dt>
+    <dd><a [href]="'mailto:' + profile.email">{{ profile.email }}</a></dd>
+    <dt>LinkedIn</dt>
+    <dd><a [href]="profile.linkedIn" target="_blank" rel="noopener">Shivansh Tiwari</a></dd>
+    <dt>Location</dt>
+    <dd>{{ profile.location }}</dd>
+  </dl>
+</div>
+
+<div class="panel" aria-live="polite">
+  @if (status() === 'sent') {
+    <div class="sent">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" pathLength="100" /><path d="m20 33 8 8 17-18" pathLength="100" /></svg>
+      <h3>Message sent</h3>
+      <p>Thank you. I will reply to the email address you gave.</p>
+      <button type="button" class="button" (click)="status.set('idle')">Send another message</button>
+    </div>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" formControlName="name" autocomplete="name" [attr.aria-invalid]="!!error('name')" aria-describedby="name-error">
+        <p class="error" id="name-error">{{ error('name') }}</p>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" autocomplete="email" [attr.aria-invalid]="!!error('email')" aria-describedby="email-error">
+        <p class="error" id="email-error">{{ error('email') }}</p>
+      </div>
+      <div class="field wide">
+        <label for="subject">Subject (optional)</label>
+        <input id="subject" formControlName="subject" [attr.aria-invalid]="!!error('subject')" aria-describedby="subject-error">
+        <p class="error" id="subject-error">{{ error('subject') }}</p>
+      </div>
+      <div class="field wide">
+        <label for="message">Message</label>
+        <textarea id="message" rows="6" formControlName="message" [attr.aria-invalid]="!!error('message')" aria-describedby="message-error"></textarea>
+        <p class="error" id="message-error">{{ error('message') }}</p>
+      </div>
+      <div class="trap" aria-hidden="true">
+        <label for="website">Leave this empty</label>
+        <input id="website" formControlName="website" tabindex="-1" autocomplete="off">
+      </div>
+      <div class="wide actions">
+        <button type="submit" class="button" [disabled]="status() === 'sending'">
+          {{ status() === 'sending' ? 'Sending' : 'Send message' }}
+        </button>
+        @if (failure()) {
+          <p class="failure" role="alert">{{ failure() }}</p>
+        }
+      </div>
+    </form>
+  }
+</div>

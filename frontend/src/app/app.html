@@ -1,0 +1,126 @@
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="progress" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="#main">{{ profile.name }}</a>
+  <nav aria-label="Main">
+    @for (link of links; track link.id) {
+      <a [href]="'#' + link.id" [attr.aria-current]="active() === link.id ? 'true' : null">{{ link.label }}</a>
+    }
+  </nav>
+  <app-theme-picker />
+</header>
+
+<main id="main">
+  <section class="hero" (pointermove)="follow($event, stage)">
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+    <div class="hero-text">
+      <h1>
+        <span class="sr">{{ profile.name }}</span>
+        @for (line of nameLines; track $index; let row = $index) {
+          <span class="line" aria-hidden="true">
+            @for (letter of line; track $index) { <i [style.animation-delay.ms]="row * 180 + $index * 45">{{ letter }}</i> }
+          </span>
+        }
+      </h1>
+      <p class="lead">
+        Full stack developer building
+        <span class="sr">{{ builds.join(', ') }}</span>
+        <span class="rotor" aria-hidden="true">
+          @for (item of builds; track item) { <b [style.animation-delay.s]="$index * 2.6">{{ item }}</b> }
+        </span>
+      </p>
+      <p class="about">I work from the database up: SQL Server data models, ASP.NET Core APIs and the Angular interfaces people use. Now at {{ jobs[0].company }}.</p>
+      <div class="actions">
+        <a class="button" href="#contact">Send a message</a>
+        <a class="button plain" [href]="profile.resume" download>Download resume</a>
+      </div>
+    </div>
+    <div class="stage" #stage>
+      <div class="disc"></div>
+      <div class="orbit"></div>
+      <img src="shivansh.webp" width="900" height="1224" alt="Shivansh Tiwari, smiling, in a dark quilted jacket" fetchpriority="high">
+      <span class="chip c1">Angular</span>
+      <span class="chip c2">ASP.NET Core</span>
+      <span class="chip c3">SQL Server</span>
+      <span class="chip c4">C#</span>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div>
+      @for (copy of [0, 1, 2, 3]; track copy) {
+        @for (item of marquee; track item) { <span>{{ item }}</span> }
+      }
+    </div>
+  </div>
+
+  <section class="band" id="work">
+    <h2 appReveal>Work</h2>
+    @for (project of projects; track project.name) {
+      <article class="project" [style.--i]="$index" appReveal>
+        <div class="card" appTilt>
+          <app-project-art [kind]="project.art" />
+          <div class="project-text">
+            <h3>{{ project.name }}</h3>
+            <p class="kind">{{ project.kind }}</p>
+            <p>{{ project.summary }}</p>
+            <ul class="points">
+              @for (point of project.points; track point) { <li>{{ point }}</li> }
+            </ul>
+            <p class="list"><strong>{{ project.listTitle }}:</strong> {{ project.list.join(', ') }}</p>
+            <ul class="tags">
+              @for (item of project.stack; track item) { <li>{{ item }}</li> }
+            </ul>
+          </div>
+        </div>
+      </article>
+    }
+  </section>
+
+  <section class="band raised" id="experience">
+    <h2 appReveal>Experience</h2>
+    <div class="timeline" appReveal>
+      @for (job of jobs; track job.company) {
+        <article class="job" appReveal [class.current]="$first">
+          <p class="date">{{ job.from }} to {{ job.to === 'Present' ? 'present' : job.to }}</p>
+          <div>
+            <h3>{{ job.company }}</h3>
+            <p class="kind">{{ job.role }}</p>
+            <p>{{ job.text }}</p>
+          </div>
+        </article>
+      }
+      <article class="job" appReveal>
+        <p class="date">{{ education.year }}</p>
+        <div>
+          <h3>{{ education.title }}</h3>
+          <p class="kind">{{ education.place }}</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="band" id="skills">
+    <h2 appReveal>Skills</h2>
+    <div class="skills">
+      @for (skill of skills; track skill.group) {
+        <div class="skill" [style.--i]="$index" appReveal appTilt>
+          <h3>{{ skill.group }}</h3>
+          <ul class="tags">
+            @for (item of skill.items; track item) { <li [style.--n]="$index">{{ item }}</li> }
+          </ul>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="band contact" id="contact"><app-contact appReveal /></section>
+</main>
+
+<footer>
+  <p>© {{ year }} {{ profile.name }}</p>
+  <p>Built with Angular and ASP.NET Core</p>
+</footer>

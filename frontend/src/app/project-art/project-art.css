@@ -1,0 +1,48 @@
+:host { display: grid; place-items: center; min-height: 340px; padding: 28px; background: var(--main); color: var(--on-main); overflow: hidden; }
+:host > svg { width: 100%; max-width: 520px; overflow: visible; }
+text { fill: #fff; font-size: 15px; font-weight: 650; text-anchor: middle; }
+.track { stroke: var(--on-main); stroke-width: 2; opacity: .3; }
+.pulse { stroke: var(--on-main); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 12 100; stroke-dashoffset: 12; fill: none; }
+.pill { fill: var(--panel); }
+.core { fill: var(--panel); }
+.ring { fill: none; stroke: var(--on-main); stroke-width: 2; stroke-dasharray: 6 8; transform-origin: 240px 165px; }
+.tick { fill: none; stroke: var(--pop); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; }
+
+.window { width: 100%; max-width: 420px; background: var(--panel); color: #fff; border-radius: 16px; padding: 20px 22px 24px; box-shadow: 0 18px 0 -8px color-mix(in srgb, var(--panel) 45%, transparent); font-size: 14px; }
+.window p { margin: 0 0 12px; font-size: 18px; font-weight: 700; }
+.dots { display: flex; gap: 6px; margin-bottom: 18px; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; background: #ffffff40; }
+.dots i:first-child { background: var(--pop); }
+.day { display: flex; gap: 4px; height: 44px; }
+.day span { flex-basis: 0; border-radius: 6px; transform-origin: left; }
+.work { --c: #7fb8ff; } .break { --c: var(--pop); } .idle { --c: #ffffff40; }
+.day span, .key span::before { background: var(--c); }
+.ends, .key { display: flex; justify-content: space-between; margin-top: 8px; color: #ffffffc0; }
+.key { justify-content: flex-start; gap: 18px; margin: 16px 0; color: #fff; }
+.key span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
+.person { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.person b { flex: none; width: 26px; height: 26px; border-radius: 50%; background: #ffffff30; }
+.person span { flex: 1; height: 10px; border-radius: 5px; background: #ffffff18; }
+.person i { display: block; height: 100%; border-radius: 5px; background: #7fb8ff; transform-origin: left; }
+
+.search { display: flex; align-items: center; gap: 10px; background: #fff; color: #334; border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; font-size: 15px; }
+.search svg, .voter svg { flex: none; width: 20px; fill: none; stroke: currentColor; stroke-width: 2.500; stroke-linecap: round; stroke-linejoin: round; }
+.voter { display: flex; align-items: center; gap: 14px; padding: 11px 12px; border-radius: 10px; }
+.voter b { flex: none; width: 34px; height: 34px; border-radius: 9px; background: #ffffff30; }
+.voter > span { flex: 1; display: grid; gap: 7px; }
+.voter i { height: 9px; border-radius: 5px; background: #ffffff55; }
+.voter i + i { background: #ffffff28; }
+.voter svg { color: var(--pop); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pulse { animation: travel 3.5s linear infinite; }
+  .ring { animation: spin 24s linear infinite; }
+  .tick { animation: draw 3.5s ease-in-out infinite; }
+  .day span, .person i { animation: grow 5s cubic-bezier(.2, .8, .2, 1) infinite both; }
+  .voter { animation: found 5.6s linear infinite; }
+}
+@keyframes travel { from { stroke-dashoffset: 12; } to { stroke-dashoffset: -100; } }
+@keyframes spin { to { transform: rotate(1turn); } }
+@keyframes draw { 0% { stroke-dashoffset: 100; } 30%, 100% { stroke-dashoffset: 0; } }
+@keyframes grow { 0% { transform: scaleX(0); } 22%, 100% { transform: none; } }
+@keyframes found { 0%, 24% { background: #ffffff1f; } 26%, 100% { background: transparent; } }

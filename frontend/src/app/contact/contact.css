@@ -1,0 +1,32 @@
+:host { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.intro p { max-width: 34ch; margin: 20px 0 36px; font-size: 19px; }
+dl { margin: 0; }
+dt { font-size: 14px; }
+dd { margin: 0 0 18px; font-size: 18px; font-weight: 650; overflow-wrap: anywhere; }
+a { color: inherit; text-underline-offset: 4px; }
+
+.panel { background: var(--bg); color: var(--ink); border-radius: 28px; padding: clamp(22px, 3.5vw, 44px); }
+form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; }
+.wide { grid-column: 1 / -1; }
+label { display: block; font-weight: 650; margin-bottom: 6px; }
+input, textarea { width: 100%; font: inherit; color: inherit; background: var(--raised); border: 2px solid var(--line); border-radius: 12px; padding: 11px 14px; transition: border-color .2s; }
+textarea { resize: vertical; min-height: 140px; display: block; }
+input:focus-visible, textarea:focus-visible { outline: 3px solid var(--main); outline-offset: 1px; }
+[aria-invalid='true'] { border-color: var(--err); }
+.error { color: var(--err); font-size: 14px; min-height: 21px; margin: 4px 0 0; }
+.trap { position: absolute; left: -9999px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.failure { color: var(--err); font-weight: 600; margin: 0; flex: 1 1 240px; }
+.sent { min-height: 340px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+.sent h3 { font-size: 36px; margin: 0; }
+.sent p { margin: 12px 0 28px; }
+
+@media (max-width: 820px) { :host { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { form { grid-template-columns: minmax(0, 1fr); } }
+
+.sent svg { width: 76px; margin-bottom: 20px; fill: none; stroke: var(--pop); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; }
+@media (prefers-reduced-motion: no-preference) {
+  .sent svg * { animation: draw .9s ease-out backwards; }
+  .sent svg path { animation-delay: .5s; animation-duration: .5s; }
+}
+@keyframes draw { from { stroke-dashoffset: 100; opacity: 0; } 5% { opacity: 1; } }

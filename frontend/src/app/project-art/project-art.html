@@ -1,0 +1,50 @@
+@switch (kind()) {
+  @case ('roles') {
+    <svg viewBox="0 0 480 330">
+      @for (r of roles; track r.label) {
+        <path class="track" [attr.d]="'M240 165 ' + r.x + ' ' + r.y" />
+        <path class="pulse" pathLength="100" [style.animation-delay.s]="$index * -.7" [attr.d]="'M' + r.x + ' ' + r.y + ' 240 165'" />
+      }
+      <circle class="ring" cx="240" cy="165" r="62" />
+      <circle class="core" cx="240" cy="165" r="46" />
+      <path class="tick" pathLength="100" d="m220 166 14 14 27-29" />
+      @for (r of roles; track r.label) {
+        <g [attr.transform]="'translate(' + r.x + ' ' + r.y + ')'">
+          <rect class="pill" [attr.x]="-(r.label.length * 4.3 + 16)" y="-19" [attr.width]="r.label.length * 8.6 + 32" height="38" rx="19" />
+          <text y="5">{{ r.label }}</text>
+        </g>
+      }
+    </svg>
+  }
+  @case ('day') {
+    <div class="window">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <p>Today</p>
+      <div class="day">
+        @for (b of bars; track $index) {
+          <span [class]="b[1]" [style.flex-grow]="b[0]" [style.animation-delay.s]="$index * .18"></span>
+        }
+      </div>
+      <div class="ends"><span>Login</span><span>Logout</span></div>
+      <div class="key"><span class="work">Productive</span><span class="break">Break</span><span class="idle">Idle</span></div>
+      @for (p of people; track $index) {
+        <div class="person"><b></b><span><i [style.width.%]="p" [style.animation-delay.s]="$index * .2"></i></span></div>
+      }
+    </div>
+  }
+  @case ('search') {
+    <div class="window">
+      <div class="search">
+        <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6" /><path d="m15 15 6 6" /></svg>
+        <span>Search voter records</span>
+      </div>
+      @for (v of voters; track $index) {
+        <div class="voter" [style.animation-delay.s]="$index * 1.4">
+          <b></b>
+          <span><i [style.width.%]="v"></i><i [style.width.%]="v * .55"></i></span>
+          <svg viewBox="0 0 24 24"><path d="m5 13 5 5L20 7" /></svg>
+        </div>
+      }
+    </div>
+  }
+}
